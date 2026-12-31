@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADITYA TRADERS | Business Panel</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f1f4f9;color:#17233c;
+}
+.sidebar{
+width:250px;height:100vh;position:fixed;
+background:#101d35;color:white;padding:25px 15px;
+}
+.logo{
+color:#e5b94d;font-size:23px;font-weight:bold;
+margin:10px 8px 35px;
+}
+.menu{
+display:block;width:100%;padding:13px;
+margin:5px 0;border:0;border-radius:8px;
+background:transparent;color:#dce4f2;
+text-align:left;font-size:15px;cursor:pointer;
+}
+.menu:hover,.menu.active{background:#263b5d;color:#f0c75e}
+.main{margin-left:250px;padding:28px}
+.top{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:25px;
+}
+.top h2{font-size:25px}
+.welcome{
+background:linear-gradient(120deg,#132542,#24466d);
+color:white;padding:30px;border-radius:15px;
+margin-bottom:25px;
+}
+.welcome h1{color:#edc45c;margin-bottom:10px}
+.welcome p{color:#dce5f1}
+.cards{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:15px;margin-bottom:25px;
+}
+.card{
+background:white;padding:22px;border-radius:12px;
+box-shadow:0 3px 15px #17233c0b;
+}
+.card small{color:#718096}
+.card h2{margin-top:12px;color:#18365b}
+.section{
+background:white;padding:22px;border-radius:12px;
+margin-bottom:20px;
+}
+.section h3{margin-bottom:18px}
+button.action{
+background:#17365d;color:white;border:0;
+padding:12px 18px;border-radius:7px;
+cursor:pointer;margin:5px;
+}
+button.gold{background:#d9ad43;color:#14233c}
+input,select,textarea{
+padding:11px;border:1px solid #d5dce6;
+border-radius:7px;width:100%;margin:7px 0 15px;
+}
+label{font-size:14px;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}
+@media(max-width:800px){
+.sidebar{width:100%;height:auto;position:relative}
+.main{margin-left:0;padding:15px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.menu{display:inline-block;width:auto}
+}
+</style>
+</head>
+
+<body>
+<aside class="sidebar">
+<div class="logo">AT | ADITYA TRADERS</div>
+<button class="menu active" onclick="showPage('home',this)">▦ Dashboard</button>
+<button class="menu" onclick="showPage('invoice',this)">▤ Invoice / Bill</button>
+<button class="menu" onclick="showPage('payments',this)">₹ Payment हिसाब</button>
+<button class="menu" onclick="showPage('customers',this)">♙ Customers</button>
+<button class="menu" onclick="showPage('projects',this)">▣ Work / Site</button>
+<button class="menu" onclick="showPage('labour',this)">♧ Labour Attendance</button>
+<button class="menu" onclick="showPage('vehicles',this)">🚜 Vehicle हिसाब</button>
+<button class="menu" onclick="showPage('accounts',this)">▤ Business Accounts</button>
+<button class="menu" onclick="showPage('personal',this)">⌂ Personal Account</button>
+<button class="menu" onclick="showPage('old',this)">◷ Old Bills</button>
+<button class="menu" onclick="showPage('backup',this)">⬇ Backup</button>
+</aside>
+
+<main class="main">
+<div class="top">
+<h2>Business Management Panel</h2>
+<b>ADITYA TRADERS</b>
+</div>
+
+<section id="home" class="page active">
+<div class="welcome">
+<h1>Welcome to ADITYA TRADERS</h1>
+<p>Govt. Contractor & General Order Suppliers</p>
+<p>Civil Work | Electric Work</p>
+<br>
+<button class="action gold" onclick="showPage('invoice')">+ नया बिल बनाएं</button>
+<button class="action" onclick="showPage('payments')">Payment Entry</button>
+</div>
+<div class="cards">
+<div class="card"><small>Total Bills</small><h2 id="totalBills">0</h2></div>
+<div class="card"><small>Total Payments</small><h2 id="totalPayments">₹0</h2></div>
+<div class="card"><small>Customers</small><h2 id="totalCustomers">0</h2></div>
+<div class="card"><small>Active Sites</small><h2 id="totalSites">0</h2></div>
+</div>
+<div class="section">
+<h3>Business Information</h3>
+<p><b>Address:</b> 95E Karim Nagar, Pokharbhinda Road, Chargawan, Gorakhpur</p>
+<p><b>Email:</b> sunilsahn9@gmail.com</p>
+<p><b>Proprietor:</b> SUNIL SAHANI</p>
+</div>
+</section>
+
+<section id="invoice" class="page">
+<div class="section">
+<h3>नया Invoice / Bill</h3>
+<label>Bill Number</label><input id="billNo" placeholder="AT-001">
+<label>Date</label><input type="date" id="billDate">
+<label>Customer Name</label><input id="billCustomer" placeholder="Customer Name">
+<label>Work Details</label><textarea id="billWork" placeholder="Civil / Electric Work"></textarea>
+<label>Quantity</label><input type="number" id="billQty" placeholder="Quantity">
+<label>Rate (₹)</label><input type="number" id="billRate" placeholder="Rate">
+<button class="action gold" onclick="saveBill()">Save Bill</button>
+<button class="action" onclick="print()">Print / PDF</button>
+</div>
+</section>
+
+<section id="payments" class="page">
+<div class="section">
+<h3>Payment Entry</h3>
+<label>Customer Name</label><input id="payCustomer">
+<label>Amount (₹)</label><input type="number" id="payAmount">
+<label>Payment Type</label>
+<select id="payType"><option>Received</option><option>Paid</option></select>
+<button class="action gold" onclick="savePayment()">Save Payment</button>
+</div>
+</section>
+
+<section id="customers" class="page">
+<div class="section">
+<h3>Customer Management</h3>
+<label>Customer Name</label><input id="customerName">
+<label>Mobile Number</label><input id="customerMobile">
+<button class="action gold" onclick="saveCustomer()">Save Customer</button>
+<div id="customerList"></div>
+</div>
+</section>
+
+<section id="projects" class="page">
+<div class="section">
+<h3>Work / Site Management</h3>
+<label>Site Name</label><input id="siteName">
+<label>Work Type</label><select id="siteType"><option>Civil Work</option><option>Electric Work</option></select>
+<label>Amount (₹)</label><input type="number" id="siteAmount">
+<button class="action gold" onclick="saveSite()">Save Site</button>
+</div>
+</section>
+
+<section id="labour" class="page">
+<div class="section">
+<h3>Labour Attendance</h3>
+<label>Labour Name</label><input id="labourName">
+<label>Daily Wage (₹)</label><input type="number" id="labourWage">
+<label>Days</label><input type="number" id="labourDays">
+<button class="action gold" onclick="saveLabour()">Save Entry</button>
+</div>
+</section>
+
+<section id="vehicles" class="page">
+<div class="section">
+<h3>Tractor / Vehicle हिसाब</h3>
+<label>Vehicle Details</label><input id="vehicleName">
+<label>Amount (₹)</label><input type="number" id="vehicleAmount">
+<button class="action gold" onclick="saveVehicle()">Save Entry</button>
+</div>
+</section>
+
+<section id="accounts" class="page">
+<div class="section">
+<h3>Business Accounts</h3>
+<label>Description</label><input id="accountDesc">
+<label>Amount (₹)</label><input type="number" id="accountAmount">
+<select id="accountType"><option>Income</option><option>Expense</option></select>
+<button class="action gold" onclick="saveAccount()">Save Entry</button>
+</div>
+</section>
+
+<section id="personal" class="page">
+<div class="section">
+<h3>Personal / Home Expenses</h3>
+<label>Details</label><input id="personalDesc">
+<label>Amount (₹)</label><input type="number" id="personalAmount">
+<button class="action gold" onclick="savePersonal()">Save Entry</button>
+</div>
+</section>
+
+<section id="old" class="page">
+<div class="section">
+<h3>Old Bills / Records</h3>
+<div id="billList"></div>
+</div>
+</section>
+
+<section id="backup" class="page">
+<div class="section">
+<h3>Data Backup</h3>
+<button class="action gold" onclick="backupData()">Download Backup</button>
+<p>अपने रिकॉर्ड की बैकअप फाइल सुरक्षित रखें।</p>
+</div>
+</section>
+</main>
+
+<script>
+const getData=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
+const putData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.menu').forEach(m=>m.classList.remove('active'));
+if(btn)btn.classList.add('active');
+updateDashboard();
+}
+function saveBill(){
+let qty=Number(billQty.value),rate=Number(billRate.value);
+if(!billCustomer.value||!qty||!rate)return alert('सभी जानकारी भरें');
+let d=getData('bills');
+d.push({no:billNo.value,date:billDate.value,customer:billCustomer.value,work:billWork.value,qty,rate,total:qty*rate});
+putData('bills',d);alert('Bill Saved');updateDashboard();
+}
+function savePayment(){
+let d=getData('payments');
+d.push({customer:payCustomer.value,amount:Number(payAmount.value),type:payType.value});
+putData('payments',d);alert('Payment Saved');updateDashboard();
+}
+function saveCustomer(){
+let d=getData('customers');d.push({name:customerName.value,mobile:customerMobile.value});
+putData('customers',d);alert('Customer Saved');updateDashboard();
+}
+function saveSite(){
+let d=getData('sites');d.push({name:siteName.value,type:siteType.value,amount:Number(siteAmount.value)});
+putData('sites',d);alert('Site Saved');updateDashboard();
+}
+function saveLabour(){
+let d=getData('labour');d.push({name:labourName.value,wage:Number(labourWage.value),days:Number(labourDays.value)});
+putData('labour',d);alert('Labour Saved');
+}
+function saveVehicle(){
+let d=getData('vehicles');d.push({name:vehicleName.value,amount:Number(vehicleAmount.value)});
+putData('vehicles',d);alert('Vehicle Saved');
+}
+function saveAccount(){
+let d=getData('accounts');d.push({desc:accountDesc.value,amount:Number(accountAmount.value),type:accountType.value});
+putData('accounts',d);alert('Account Saved');
+}
+function savePersonal(){
+let d=getData('personal');d.push({desc:personalDesc.value,amount:Number(personalAmount.value)});
+putData('personal',d);alert('Personal Entry Saved');
+}
+function backupData(){
+let keys=['bills','payments','customers','sites','labour','vehicles','accounts','personal'];
+let data={};keys.forEach(k=>data[k]=getData(k));
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+a.download='ADITYA_TRADERS_Backup.json';a.click();
+}
+function updateDashboard(){
+totalBills.textContent=getData('bills').length;
+totalCustomers.textContent=getData('customers').length;
+totalSites.textContent=getData('sites').length;
+totalPayments.textContent='₹'+getData('payments').reduce((s,p)=>s+(p.type==='Received'?p.amount:0),0);
+billList.innerHTML=getData('bills').map(b=>'<p>'+b.no+' | '+b.customer+' | ₹'+b.total+'</p>').join('');
+customerList.innerHTML=getData('customers').map(c=>'<p>'+c.name+' | '+c.mobile+'</p>').join('');
+}
+updateDashboard();
+</script>
+</body>
+</html>
